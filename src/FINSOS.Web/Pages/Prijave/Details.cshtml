@@ -1,0 +1,64 @@
+@page "{id:int}"
+@model FINSOS.Web.Pages.Prijave.DetailsModel
+@{
+    ViewData["Title"] = "Detalji prijave";
+    var p = Model.Prijava;
+}
+
+<h1>@p.Naslov</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Opis</dt>
+    <dd class="col-sm-10">@p.Opis</dd>
+
+    <dt class="col-sm-2">Kategorija</dt>
+    <dd class="col-sm-10">@p.Kategorija?.Naziv</dd>
+
+    <dt class="col-sm-2">Lokacija</dt>
+    <dd class="col-sm-10">@p.Lokacija?.Naziv</dd>
+
+    <dt class="col-sm-2">Prijavio</dt>
+    <dd class="col-sm-10">@p.Korisnik?.PunoIme (@p.Korisnik?.Email)</dd>
+
+    <dt class="col-sm-2">Datum prijave</dt>
+    <dd class="col-sm-10">@p.DatumPrijave.ToString("dd.MM.yyyy. HH:mm")</dd>
+
+    <dt class="col-sm-2">Trenutni status</dt>
+    <dd class="col-sm-10"><span class="badge bg-info text-dark">@p.Status?.Naziv</span></dd>
+
+    <dt class="col-sm-2">Dodeljeni tehničari</dt>
+    <dd class="col-sm-10">
+        @if (p.Tehnicari.Any())
+        {
+            @string.Join(", ", p.Tehnicari.Select(t => t.PunoIme))
+        }
+        else
+        {
+            <span class="text-muted">Nema dodeljenih tehničara.</span>
+        }
+    </dd>
+</dl>
+
+<h3>Istorija statusa</h3>
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>Datum</th>
+            <th>Status</th>
+            <th>Napomena</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var stavka in p.Istorija.OrderBy(i => i.DatumPromene))
+        {
+            <tr>
+                <td>@stavka.DatumPromene.ToString("dd.MM.yyyy. HH:mm")</td>
+                <td>@stavka.Status?.Naziv</td>
+                <td>@stavka.Napomena</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="Edit" asp-route-id="@p.Id" class="btn btn-secondary">Izmeni</a>
+<a asp-page="Index" class="btn btn-outline-primary">Nazad na listu</a>

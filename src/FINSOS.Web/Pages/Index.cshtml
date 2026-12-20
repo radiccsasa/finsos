@@ -1,10 +1,20 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Početna";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">FINSOS</h1>
+    <p class="lead">Sistem za prijavu i praćenje tehničkih problema na fakultetu.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-page="/Prijave/Index" class="btn btn-primary btn-lg">Pregled prijava</a>
+        <a asp-page="/Prijave/Create" class="btn btn-outline-primary btn-lg">Prijavi problem</a>
+    }
+    else
+    {
+        <a asp-page="/Login" class="btn btn-primary btn-lg">Prijavi se da nastaviš</a>
+    }
 </div>

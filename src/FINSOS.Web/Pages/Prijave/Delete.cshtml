@@ -1,0 +1,27 @@
+@page "{id:int}"
+@model FINSOS.Web.Pages.Prijave.DeleteModel
+@{
+    ViewData["Title"] = "Brisanje prijave";
+    var p = Model.Prijava;
+}
+
+<h1>Obriši prijavu</h1>
+
+<div class="alert alert-warning">Da li si siguran da želiš da obrišeš ovu prijavu? Brišu se i sve pripadajuće stavke istorije statusa.</div>
+
+<dl class="row">
+    <dt class="col-sm-2">Naslov</dt>
+    <dd class="col-sm-10">@p.Naslov</dd>
+    <dt class="col-sm-2">Kategorija</dt>
+    <dd class="col-sm-10">@p.Kategorija?.Naziv</dd>
+    <dt class="col-sm-2">Lokacija</dt>
+    <dd class="col-sm-10">@p.Lokacija?.Naziv</dd>
+    <dt class="col-sm-2">Status</dt>
+    <dd class="col-sm-10">@p.Status?.Naziv</dd>
+</dl>
+
+<form method="post">
+    <input type="hidden" asp-for="Prijava.Id" />
+    <button type="submit" class="btn btn-danger">Obriši</button>
+    <a asp-page="Index" class="btn btn-secondary">Otkaži</a>
+</form>

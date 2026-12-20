@@ -1,0 +1,34 @@
+@page
+@model FINSOS.Web.Pages.LoginModel
+@{
+    ViewData["Title"] = "Prijava";
+}
+
+<h1>Prijava na sistem</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Lozinka" class="form-label"></label>
+                <input asp-for="Lozinka" type="password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Lozinka" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Prijavi se</button>
+        </form>
+
+        <hr />
+        <p class="text-muted">
+            Test nalozi (seed podaci):<br />
+            admin@fin.kg.ac.rs / admin123 (administrator)<br />
+            marko.tehnicar@fin.kg.ac.rs / tehnicar123 (tehničar)<br />
+            petar@student.fin.kg.ac.rs / student123 (prijavilac)
+        </p>
+    </div>
+</div>

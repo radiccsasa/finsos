@@ -1,0 +1,48 @@
+@page
+@model FINSOS.Web.Pages.StatistikaModel
+@{
+    ViewData["Title"] = "Statistika";
+}
+
+<h1>Statistika prijava</h1>
+
+<p class="fs-5">Ukupan broj prijava: <strong>@Model.UkupnoPrijava</strong></p>
+
+<div class="row">
+    <div class="col-md-4">
+        <h4>Po kategoriji</h4>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Kategorija</th><th>Broj prijava</th></tr></thead>
+            <tbody>
+                @foreach (var red in Model.PoKategoriji)
+                {
+                    <tr><td>@red.Naziv</td><td>@red.Broj</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <h4>Po statusu</h4>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Status</th><th>Broj prijava</th></tr></thead>
+            <tbody>
+                @foreach (var red in Model.PoStatusu)
+                {
+                    <tr><td>@red.Naziv</td><td>@red.Broj</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <h4>Po lokaciji</h4>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Lokacija</th><th>Broj prijava</th></tr></thead>
+            <tbody>
+                @foreach (var red in Model.PoLokaciji)
+                {
+                    <tr><td>@red.Naziv</td><td>@red.Broj</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

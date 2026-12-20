@@ -1,0 +1,55 @@
+@page "{id:int}"
+@model FINSOS.Web.Pages.Prijave.EditModel
+@{
+    ViewData["Title"] = "Izmena prijave";
+}
+
+<h1>Izmena prijave</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="Naslov" class="form-label"></label>
+                <input asp-for="Naslov" class="form-control" />
+                <span asp-validation-for="Naslov" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Opis" class="form-label"></label>
+                <textarea asp-for="Opis" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Opis" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="KategorijaId" class="form-label"></label>
+                <select asp-for="KategorijaId" asp-items="Model.KategorijeList" class="form-select"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="LokacijaId" class="form-label"></label>
+                <select asp-for="LokacijaId" asp-items="Model.LokacijeList" class="form-select"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="StatusId" class="form-label"></label>
+                <select asp-for="StatusId" asp-items="Model.StatusiList" class="form-select"></select>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Napomena" class="form-label"></label>
+                <input asp-for="Napomena" class="form-control" placeholder="Opciono - šta je urađeno/promenjeno" />
+            </div>
+            <div class="form-group mb-3">
+                <label class="form-label">Dodeljeni tehničari</label>
+                @foreach (var tehnicar in Model.SviTehnicari)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="OdabraniTehnicariId" value="@tehnicar.Id"
+                               checked="@Model.OdabraniTehnicariId.Contains(tehnicar.Id)" id="teh_@tehnicar.Id" />
+                        <label class="form-check-label" for="teh_@tehnicar.Id">@tehnicar.PunoIme</label>
+                    </div>
+                }
+            </div>
+            <button type="submit" class="btn btn-primary">Sačuvaj</button>
+            <a asp-page="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Otkaži</a>
+        </form>
+    </div>
+</div>

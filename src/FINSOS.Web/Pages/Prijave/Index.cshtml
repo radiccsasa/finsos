@@ -1,0 +1,72 @@
+@page
+@model FINSOS.Web.Pages.Prijave.IndexModel
+@{
+    ViewData["Title"] = "Prijave";
+}
+
+<h1>Prijave problema</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">+ Nova prijava</a>
+</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="text" name="Pretraga" value="@Model.Pretraga" class="form-control" placeholder="Pretraga po naslovu/opisu" />
+    </div>
+    <div class="col-md-3">
+        <select name="KategorijaId" asp-items="Model.KategorijeList" class="form-select">
+            <option value="">-- Sve kategorije --</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="LokacijaId" asp-items="Model.LokacijeList" class="form-select">
+            <option value="">-- Sve lokacije --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="StatusId" asp-items="Model.StatusiList" class="form-select">
+            <option value="">-- Svi statusi --</option>
+        </select>
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-secondary w-100">Filtriraj</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Naslov</th>
+            <th>Kategorija</th>
+            <th>Lokacija</th>
+            <th>Prijavio</th>
+            <th>Datum prijave</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prijava in Model.Prijave)
+        {
+            <tr>
+                <td>@prijava.Naslov</td>
+                <td>@prijava.Kategorija?.Naziv</td>
+                <td>@prijava.Lokacija?.Naziv</td>
+                <td>@prijava.Korisnik?.PunoIme</td>
+                <td>@prijava.DatumPrijave.ToString("dd.MM.yyyy.")</td>
+                <td><span class="badge bg-info text-dark">@prijava.Status?.Naziv</span></td>
+                <td>
+                    <a asp-page="Details" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-primary">Detalji</a>
+                    <a asp-page="Edit" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-secondary">Izmeni</a>
+                    <a asp-page="Delete" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-danger">Obriši</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Prijave.Any())
+{
+    <p class="text-muted">Nema prijava koje odgovaraju zadatim kriterijumima.</p>
+}
