@@ -50,3 +50,7 @@ _ReSharper*/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# .NET build artefakti unutar src/
+src/**/bin/
+src/**/obj/
