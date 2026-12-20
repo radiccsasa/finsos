@@ -31,6 +31,8 @@ public static class DbSeeder
             new Lokacija { Zgrada = "Zgrada A", Sprat = 2, BrojUcionice = "210" },
             new Lokacija { Zgrada = "Zgrada B", Sprat = 0, BrojUcionice = "Amfiteatar 1" },
             new Lokacija { Zgrada = "Zgrada B", Sprat = 3, BrojUcionice = "301" },
+            new Lokacija { Zgrada = "Zgrada D", Sprat = 0, BrojUcionice = "D-66" },
+            new Lokacija { Zgrada = "Zgrada D", Sprat = 0, BrojUcionice = "D-62" },
         };
         context.Lokacije.AddRange(lokacije);
 

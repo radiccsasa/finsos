@@ -4,17 +4,47 @@
     ViewData["Title"] = "Početna";
 }
 
-<div class="text-center">
-    <h1 class="display-4">FINSOS</h1>
-    <p class="lead">Sistem za prijavu i praćenje tehničkih problema na fakultetu.</p>
+<div class="text-center py-4">
+    <h1 class="display-4"><i class="bi bi-life-preserver text-primary"></i> FINSOS</h1>
+    <p class="lead text-muted">Sistem za prijavu i praćenje tehničkih problema na fakultetu.</p>
 
     @if (User.Identity?.IsAuthenticated == true)
     {
-        <a asp-page="/Prijave/Index" class="btn btn-primary btn-lg">Pregled prijava</a>
-        <a asp-page="/Prijave/Create" class="btn btn-outline-primary btn-lg">Prijavi problem</a>
+        <div class="row justify-content-center g-3 my-4">
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <i class="bi bi-clipboard-data fs-2 text-primary"></i>
+                        <h2 class="mb-0">@Model.Ukupno</h2>
+                        <p class="text-muted mb-0">Ukupno prijava</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <i class="bi bi-hourglass-split fs-2 text-warning"></i>
+                        <h2 class="mb-0">@Model.Otvorene</h2>
+                        <p class="text-muted mb-0">U toku</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <i class="bi bi-check-circle fs-2 text-success"></i>
+                        <h2 class="mb-0">@Model.Resene</h2>
+                        <p class="text-muted mb-0">Rešeno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a asp-page="/Prijave/Index" class="btn btn-primary btn-lg"><i class="bi bi-list-task"></i> Pregled prijava</a>
+        <a asp-page="/Prijave/Create" class="btn btn-outline-primary btn-lg"><i class="bi bi-plus-lg"></i> Prijavi problem</a>
     }
     else
     {
-        <a asp-page="/Login" class="btn btn-primary btn-lg">Prijavi se da nastaviš</a>
+        <a asp-page="/Login" class="btn btn-primary btn-lg"><i class="bi bi-box-arrow-in-right"></i> Prijavi se da nastaviš</a>
     }
 </div>

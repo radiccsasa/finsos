@@ -1,11 +1,12 @@
 @page "{id:int}"
+@using FINSOS.Web.Helpers
 @model FINSOS.Web.Pages.Prijave.DetailsModel
 @{
     ViewData["Title"] = "Detalji prijave";
     var p = Model.Prijava;
 }
 
-<h1>@p.Naslov</h1>
+<h1><i class="bi bi-card-text"></i> @p.Naslov</h1>
 
 <dl class="row">
     <dt class="col-sm-2">Opis</dt>
@@ -24,7 +25,11 @@
     <dd class="col-sm-10">@p.DatumPrijave.ToString("dd.MM.yyyy. HH:mm")</dd>
 
     <dt class="col-sm-2">Trenutni status</dt>
-    <dd class="col-sm-10"><span class="badge bg-info text-dark">@p.Status?.Naziv</span></dd>
+    <dd class="col-sm-10">
+        <span class="badge @StatusBadge.CssKlasa(p.Status?.Naziv) fs-6">
+            <i class="bi @StatusBadge.Ikonica(p.Status?.Naziv)"></i> @p.Status?.Naziv
+        </span>
+    </dd>
 
     <dt class="col-sm-2">Dodeljeni tehničari</dt>
     <dd class="col-sm-10">
@@ -60,5 +65,9 @@
     </tbody>
 </table>
 
-<a asp-page="Edit" asp-route-id="@p.Id" class="btn btn-secondary">Izmeni</a>
-<a asp-page="Index" class="btn btn-outline-primary">Nazad na listu</a>
+<a asp-page="Edit" asp-route-id="@p.Id" class="btn btn-secondary"><i class="bi bi-pencil"></i> Izmeni</a>
+<a asp-page="Index" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Nazad na listu</a>
+@if (User.IsInRole("Administrator"))
+{
+    <a asp-page="Delete" asp-route-id="@p.Id" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Obriši</a>
+}

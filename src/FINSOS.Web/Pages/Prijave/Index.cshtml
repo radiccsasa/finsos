@@ -1,18 +1,19 @@
 @page
+@using FINSOS.Web.Helpers
 @model FINSOS.Web.Pages.Prijave.IndexModel
 @{
     ViewData["Title"] = "Prijave";
 }
 
-<h1>Prijave problema</h1>
+<h1><i class="bi bi-list-task"></i> Prijave problema</h1>
 
 <p>
-    <a asp-page="Create" class="btn btn-primary">+ Nova prijava</a>
+    <a asp-page="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nova prijava</a>
 </p>
 
-<form method="get" class="row g-2 mb-3">
+<form method="get" class="row g-2 mb-3 align-items-center bg-light p-3 rounded border">
     <div class="col-md-3">
-        <input type="text" name="Pretraga" value="@Model.Pretraga" class="form-control" placeholder="Pretraga po naslovu/opisu" />
+        <input type="text" name="Pretraga" value="@Model.Pretraga" class="form-control" placeholder="🔍 Pretraga po naslovu/opisu" />
     </div>
     <div class="col-md-3">
         <select name="KategorijaId" asp-items="Model.KategorijeList" class="form-select">
@@ -30,12 +31,12 @@
         </select>
     </div>
     <div class="col-md-1">
-        <button type="submit" class="btn btn-secondary w-100">Filtriraj</button>
+        <button type="submit" class="btn btn-secondary w-100"><i class="bi bi-funnel"></i></button>
     </div>
 </form>
 
-<table class="table table-striped">
-    <thead>
+<table class="table table-hover align-middle shadow-sm bg-white">
+    <thead class="table-light">
         <tr>
             <th>Naslov</th>
             <th>Kategorija</th>
@@ -55,11 +56,18 @@
                 <td>@prijava.Lokacija?.Naziv</td>
                 <td>@prijava.Korisnik?.PunoIme</td>
                 <td>@prijava.DatumPrijave.ToString("dd.MM.yyyy.")</td>
-                <td><span class="badge bg-info text-dark">@prijava.Status?.Naziv</span></td>
                 <td>
-                    <a asp-page="Details" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-primary">Detalji</a>
-                    <a asp-page="Edit" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-secondary">Izmeni</a>
-                    <a asp-page="Delete" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-danger">Obriši</a>
+                    <span class="badge @StatusBadge.CssKlasa(prijava.Status?.Naziv)">
+                        <i class="bi @StatusBadge.Ikonica(prijava.Status?.Naziv)"></i> @prijava.Status?.Naziv
+                    </span>
+                </td>
+                <td class="text-end">
+                    <a asp-page="Details" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-primary" title="Detalji"><i class="bi bi-eye"></i></a>
+                    <a asp-page="Edit" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-secondary" title="Izmeni"><i class="bi bi-pencil"></i></a>
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <a asp-page="Delete" asp-route-id="@prijava.Id" class="btn btn-sm btn-outline-danger" title="Obriši"><i class="bi bi-trash"></i></a>
+                    }
                 </td>
             </tr>
         }
@@ -69,4 +77,9 @@
 @if (!Model.Prijave.Any())
 {
     <p class="text-muted">Nema prijava koje odgovaraju zadatim kriterijumima.</p>
+}
+
+@if (!User.IsInRole("Administrator"))
+{
+    <p class="text-muted small"><i class="bi bi-info-circle"></i> Samo administrator može trajno da obriše prijavu.</p>
 }

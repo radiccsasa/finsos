@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FINSOS.Web.Pages.Prijave;
 
-[Authorize]
+[Authorize(Roles = "Administrator")]
 public class DeleteModel(FinsosDbContext context) : PageModel
 {
     [BindProperty]
