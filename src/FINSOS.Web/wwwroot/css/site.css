@@ -19,7 +19,7 @@ html {
 
 body {
   margin-bottom: 60px;
-  background-color: #f6f8fa;
+  background-color: var(--bs-tertiary-bg, #f6f8fa);
 }
 
 .card {
