@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace FinFix.Web.Pages;
+namespace FINSOS.Web.Pages;
 
 public class IndexModel : PageModel
 {

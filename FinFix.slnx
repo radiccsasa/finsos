@@ -1,7 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/FinFix.Data/FinFix.Data.csproj" />
-    <Project Path="src/FinFix.Entities/FinFix.Entities.csproj" />
-    <Project Path="src/FinFix.Web/FinFix.Web.csproj" />
-  </Folder>
-</Solution>

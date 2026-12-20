@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\FinFix.Entities\FinFix.Entities.csproj" />
+    <ProjectReference Include="..\FINSOS.Entities\FINSOS.Entities.csproj" />
   </ItemGroup>
 
   <ItemGroup>

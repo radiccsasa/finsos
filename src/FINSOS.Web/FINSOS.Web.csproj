@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <ProjectReference Include="..\FinFix.Data\FinFix.Data.csproj" />
-    <ProjectReference Include="..\FinFix.Entities\FinFix.Entities.csproj" />
+    <ProjectReference Include="..\FINSOS.Data\FINSOS.Data.csproj" />
+    <ProjectReference Include="..\FINSOS.Entities\FINSOS.Entities.csproj" />
   </ItemGroup>
 
   <ItemGroup>

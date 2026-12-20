@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FINSOS.Data/FINSOS.Data.csproj" />
+    <Project Path="src/FINSOS.Entities/FINSOS.Entities.csproj" />
+    <Project Path="src/FINSOS.Web/FINSOS.Web.csproj" />
+  </Folder>
+</Solution>
